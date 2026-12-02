@@ -4,212 +4,206 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project 11 | For Simu ❤️</title>
+  <title>Breathe, My Bache 🌙</title>
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <section id="invitation" class="screen active">
-    <div class="panel">
-      <p class="eyebrow">A PRIVATE INVITATION</p>
-      <div class="envelope" onclick="openInvitation()">💌</div>
-      <h1>For my favourite human</h1>
-      <p class="subtitle">A little universe has been created just for you.</p>
-      <button onclick="openInvitation()">OPEN YOUR INVITATION</button>
-      <p class="tiny">MADE WITH LOVE BY EKASH</p>
-    </div>
-  </section>
+  <div class="rain" aria-hidden="true"></div>
 
-  <section id="welcome" class="screen">
-    <div class="panel">
-      <p class="eyebrow">17 NOVEMBER 2026</p>
-      <h1>HAPPY 11 MONTHS TO US ❤️</h1>
-      <p class="subtitle">Eleven months. Countless feelings. One person I would choose again.</p>
-      <div class="counter">
-        <div><strong id="days">0</strong><span>DAYS</span></div>
-        <div><strong id="hours">0</strong><span>HOURS</span></div>
-        <div><strong id="minutes">0</strong><span>MINUTES</span></div>
-        <div><strong id="seconds">0</strong><span>SECONDS</span></div>
+  <button id="soundButton" class="sound-button" onclick="toggleRain()">
+    ♫ TURN ON RAIN
+  </button>
+
+  <main>
+    <!-- WELCOME -->
+    <section id="welcome" class="screen active">
+      <div class="panel">
+        <div class="moon">☾</div>
+        <p class="eyebrow">A LITTLE PLACE JUST FOR YOU</p>
+        <h1>Breathe, my bache.</h1>
+        <p class="subtitle">
+          Hey, my hardworking girl. Put everything down for a minute.
+          No syllabus, no exams, no pressure. Just you and me for a little while.
+        </p>
+        <button onclick="showScreen('breathing')">COME, SIT WITH ME ❤️</button>
+        <p class="tiny">MADE WITH LOVE, BY EKASH</p>
       </div>
-      <p class="tiny">SINCE 17 DECEMBER 2025</p>
-      <button onclick="showScreen('universe')">ENTER OUR UNIVERSE ✨</button>
-    </div>
-  </section>
+    </section>
 
-  <section id="universe" class="screen">
-    <div class="panel universe-panel">
-      <p class="eyebrow">OUR LITTLE UNIVERSE</p>
-      <h1>11 months. 11 stars.</h1>
-      <p class="subtitle">Tap every star to discover what it holds.</p>
+    <!-- BREATHING -->
+    <section id="breathing" class="screen">
+      <div class="panel">
+        <p class="eyebrow">LET'S TAKE A LITTLE PAUSE</p>
+        <h1>Nothing else matters right now.</h1>
+        <p class="subtitle">
+          Follow the moon. Breathe gently. There's nowhere else you need to be.
+        </p>
 
-      <div class="star-grid">
-        <button class="star" onclick="openStar(0)">✦</button>
-        <button class="star" onclick="openStar(1)">✦</button>
-        <button class="star" onclick="openStar(2)">✦</button>
-        <button class="star" onclick="openStar(3)">✦</button>
-        <button class="star" onclick="openStar(4)">✦</button>
-        <button class="star" onclick="openStar(5)">✦</button>
-        <button class="star" onclick="openStar(6)">✦</button>
-        <button class="star" onclick="openStar(7)">✦</button>
-        <button class="star" onclick="openStar(8)">✦</button>
-        <button class="star" onclick="openStar(9)">✦</button>
-        <button class="star" onclick="openStar(10)">✦</button>
+        <div class="breathing-area">
+          <div class="breathing-orb" id="breathingOrb">
+            <span>☾</span>
+          </div>
+          <p id="breathInstruction" class="breath-instruction">Ready?</p>
+        </div>
+
+        <p class="tiny">A GENTLE BREATHING EXERCISE</p>
+        <button id="breathButton" onclick="startBreathing()">START BREATHING</button>
+        <button class="quiet-button" onclick="showScreen('doors')">SKIP FOR NOW</button>
       </div>
+    </section>
 
-      <p id="starProgress" class="tiny">0 / 11 STARS DISCOVERED</p>
+    <!-- FOUR DOORS -->
+    <section id="doors" class="screen">
+      <div class="panel">
+        <p class="eyebrow">WHAT DOES MY GIRL NEED?</p>
+        <h1>Choose your little corner.</h1>
+        <p class="subtitle">No wrong choice, mere bache. Just choose what feels right.</p>
 
-      <div id="starMessage" class="star-message hidden">
-        <p id="starMonth" class="eyebrow"></p>
-        <h2 id="starTitle"></h2>
-        <p id="starText"></p>
-        <button onclick="closeStar()">BACK TO THE STARS</button>
+        <div class="door-grid">
+          <button class="door" onclick="openDoor('comfort')">
+            <span>🌷</span>
+            <strong>I need comfort</strong>
+            <small>Let me feel loved.</small>
+          </button>
+
+          <button class="door" onclick="openDoor('distraction')">
+            <span>☁️</span>
+            <strong>Distract me</strong>
+            <small>Make me smile.</small>
+          </button>
+
+          <button class="door" onclick="openDoor('miss')">
+            <span>💌</span>
+            <strong>I miss you</strong>
+            <small>Tell me something.</small>
+          </button>
+
+          <button class="door" onclick="openDoor('quiet')">
+            <span>🌙</span>
+            <strong>I need quiet</strong>
+            <small>Let me just exist.</small>
+          </button>
+        </div>
+
+        <button class="quiet-button" onclick="showScreen('letter')">READ MY LETTER ❤️</button>
       </div>
+    </section>
 
-      <button id="galleryButton" class="hidden" onclick="showScreen('gallery')">
-        CONTINUE TO OUR MEMORIES ❤️
-      </button>
-    </div>
-  </section>
-
-  <section id="gallery" class="screen">
-    <div class="panel gallery-panel">
-      <p class="eyebrow">A FEW PIECES OF US</p>
-      <h1>Our little museum ❤️</h1>
-      <p class="subtitle">Some moments deserve to stay forever.</p>
-      <div class="photo-grid">
-        <figure>
-          <img src="couple1.jpg" alt="Our memory together">
-          <figcaption>One of my favourite memories</figcaption>
-        </figure>
-        <figure>
-          <img src="couple2.jpg" alt="Another memory together">
-          <figcaption>Just us, being us</figcaption>
-        </figure>
+    <!-- COMFORT -->
+    <section id="comfort" class="screen">
+      <div class="panel">
+        <div class="moon">🌷</div>
+        <p class="eyebrow">A LITTLE REMINDER</p>
+        <h1>You're doing better than you think.</h1>
+        <p class="long-message">
+          Mere bache, you don't have to figure everything out today.
+          You don't have to be perfect. You don't have to be strong every second.
+          Take things one at a time, meri jaan. I'm proud of you, even on the days
+          when you don't feel proud of yourself.
+        </p>
+        <button onclick="showScreen('letter')">A LETTER FROM ME 💌</button>
+        <button class="quiet-button" onclick="showScreen('doors')">GO BACK</button>
       </div>
-      <button onclick="showScreen('future')">A LITTLE SOMETHING MORE ✨</button>
-    </div>
-  </section>
+    </section>
 
-  <section id="future" class="screen">
-    <div class="panel">
-      <p class="eyebrow">A MESSAGE FROM TODAY</p>
-      <h1>For our first anniversary...</h1>
-      <p class="subtitle">There's a little promise waiting inside this box.</p>
-      <button class="treasure" onclick="openFuture()">🎁</button>
-      <p id="futureMessage" class="subtitle hidden">
-        One year. One promise. And a thousand more memories waiting for us.
-      </p>
-      <button id="endButton" class="hidden" onclick="showScreen('ending')">
-        CONTINUE ❤️
-      </button>
-    </div>
-  </section>
-
-  <section id="ending" class="screen">
-    <div class="panel">
-      <p class="eyebrow">OUR LITTLE JOURNEY</p>
-      <h1>THE END.</h1>
-      <p class="subtitle">Or maybe... not quite. ❤️</p>
-      <button onclick="showScreen('surprise')">EXIT</button>
-    </div>
-  </section>
-
-  <section id="surprise" class="screen">
-    <div class="panel">
-      <p class="eyebrow">WAIT A SECOND...</p>
-      <h1>WAIT, I HAVE A SURPRISE FOR YOU ❤️</h1>
-      <p class="subtitle">There's something I've wanted to ask you, mere bache.</p>
-      <button onclick="showScreen('proposal')">OPEN MY SURPRISE 💌</button>
-    </div>
-  </section>
-
-  <section id="proposal" class="screen">
-    <div class="panel proposal-panel">
-      <p class="eyebrow">FROM EKASH, WITH ALL HIS HEART</p>
-      <h1>Simu, mere bache...</h1>
-      <div class="proposal-letter">
-        <p>Mere bache meriii jaaan ❤️</p>
-
-        <p>Ik life with me is never easy for you. It's a bit hard for now, but yk what? Mai na kismat badal dunga hum dono ki. We'll live tgt, eksath, forever and ever ke liye.</p>
-
-        <p>We'll live tgt, we'll give your parents their dream life. Mere bache merii jaan meraa betu. ❤️</p>
-
-        <p>Simu, we have grown tgt a lot. We used to fight a lot, mere bache — abhi bhi karte hain — but we make up ache se, by assuring each other.</p>
-
-        <p>Thank you for always saying "loveee you too" and "kissi" har bar. Thank you for updating me on WhatsApp. Thank you for those "I'm here" messages. They mean a lot to me.</p>
-
-        <p>Now what I wanna ask you, Simu mere bache...</p>
-
-        <p>Do you want to marry me?</p>
-
-        <p>Will you give me the beautiful opportunity to be your husband and take care of my daughter?</p>
-
-        <p>Simu, will you play ghar ghar with me forever and ever? ❤️</p>
+    <!-- DISTRACTION -->
+    <section id="distraction" class="screen">
+      <div class="panel">
+        <div class="moon">☁️</div>
+        <p class="eyebrow">NO STUDYING FOR THIS MINUTE</p>
+        <h1>Let's be silly.</h1>
+        <p class="subtitle">Tap the button for a tiny question.</p>
+        <div class="question-card">
+          <p id="sillyQuestion">If we were two clouds, which one would be you?</p>
+        </div>
+        <button onclick="nextQuestion()">GIVE ME ANOTHER 😂</button>
+        <button class="quiet-button" onclick="showScreen('doors')">GO BACK</button>
       </div>
+    </section>
 
-      <h2 class="proposal-question">WILL YOU MARRY ME?</h2>
-      <div class="choice-row">
-        <button class="yes-button" onclick="showScreen('yes')">YES ❤️</button>
-        <button class="no-button" onclick="showScreen('no1')">NO</button>
+    <!-- MISS YOU -->
+    <section id="miss" class="screen">
+      <div class="panel">
+        <div class="moon">💌</div>
+        <p class="eyebrow">IF YOU'RE MISSING ME</p>
+        <h1>Imagine I'm sitting beside you.</h1>
+        <p class="long-message">
+          I'd probably ask you to keep your books aside for a minute,
+          look at me, and tell me everything that's going on in that little head
+          of yours. And then I'd remind you that you don't have to face every
+          difficult day alone.
+        </p>
+        <p class="subtitle">A big hug from your Ekash. ❤️</p>
+        <button onclick="showScreen('letter')">OPEN YOUR LETTER</button>
+        <button class="quiet-button" onclick="showScreen('doors')">GO BACK</button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="yes" class="screen">
-    <div class="panel final-panel">
-      <p class="eyebrow">SHE SAID YES ❤️</p>
-      <h1>YOU JUST MADE ME THE HAPPIEST MAN.</h1>
-      <p class="subtitle">Mere bache, my future wife. I love you endlessly.</p>
-      <img class="yes-photo" src="proposal-yes.jpg.jpeg" alt="Our special picture"
-           onerror="this.style.display='none'; document.getElementById('photoNote').classList.remove('hidden');">
-      <p id="photoNote" class="tiny hidden">OUR PHOTO WILL LIVE HERE ❤️</p>
-      <div class="pumping-heart">❤️</div>
-      <p class="date">17.12.2025 — FOREVER</p>
-      <p class="tiny">ALWAYS YOURS, EKASH.</p>
-    </div>
-  </section>
+    <!-- QUIET -->
+    <section id="quiet" class="screen">
+      <div class="panel">
+        <div class="moon">🌙</div>
+        <p class="eyebrow">NO WORDS REQUIRED</p>
+        <h1>You can rest here.</h1>
+        <p class="subtitle">
+          No tasks. No questions. No expectations.
+          Just the rain, the stars, and a little peace.
+        </p>
+        <div class="stars">✦　·　✧　·　✦</div>
+        <button onclick="showScreen('doors')">WHEN I'M READY</button>
+      </div>
+    </section>
 
-  <section id="no1" class="screen">
-    <div class="panel">
-      <p class="eyebrow">WAIT WHAT 😭</p>
-      <h1>Simuuu, are you sure?</h1>
-      <p class="subtitle">Mere bache, I practised this proposal in my head so many times. 😂</p>
-      <button onclick="showScreen('no2')">I'M STILL SAYING NO</button>
-      <button class="secondary-button" onclick="showScreen('yes')">OKAY, YES ❤️</button>
-      <button class="quiet-button" onclick="showScreen('noFinal')">I REALLY MEAN NO</button>
-    </div>
-  </section>
+    <!-- PERSONAL LETTER -->
+    <section id="letter" class="screen">
+      <div class="panel letter-panel">
+        <p class="eyebrow">A LETTER FROM YOUR EKASH</p>
+        <h1>For my brave girl.</h1>
 
-  <section id="no2" class="screen">
-    <div class="panel">
-      <p class="eyebrow">MY HEART JUST BUFFERED</p>
-      <h1>Not even a little ghar ghar? 🥺</h1>
-      <p class="subtitle">I'll still respect your answer, but my dramatic heart needs one second. 😭</p>
-      <button onclick="showScreen('no3')">STILL NO</button>
-      <button class="secondary-button" onclick="showScreen('yes')">CHANGE TO YES ❤️</button>
-      <button class="quiet-button" onclick="showScreen('noFinal')">I REALLY MEAN NO</button>
-    </div>
-  </section>
+        <div class="letter-text">
+          <p>Mere bache, meriii jaaan. ❤️</p>
 
-  <section id="no3" class="screen">
-    <div class="panel">
-      <p class="eyebrow">FINAL DRAMATIC ATTEMPT</p>
-      <h1>I'll keep the ring safe. ❤️</h1>
-      <p class="subtitle">Whatever your answer, you deserve to be heard and respected, Simu.</p>
-      <button class="secondary-button" onclick="showScreen('yes')">I WANT TO SAY YES ❤️</button>
-      <button class="quiet-button" onclick="showScreen('noFinal')">MY ANSWER IS NO</button>
-    </div>
-  </section>
+          <p>I know you have a lot going on. I know sometimes it gets overwhelming, and sometimes you feel like you have to manage everything at once.</p>
 
-  <section id="noFinal" class="screen">
-    <div class="panel">
-      <p class="eyebrow">ALWAYS WITH RESPECT</p>
-      <h1>Thank you for being honest, Simu.</h1>
-      <p class="subtitle">You never have to say yes unless your heart truly wants to. You matter to me, always. ❤️</p>
-      <button onclick="showScreen('invitation')">BACK TO THE BEGINNING</button>
-    </div>
-  </section>
+          <p>But listen to me, meri jaan. You are so much more than an exam, a paper, a result or a difficult day.</p>
+
+          <p>I see how hard you try. I see your efforts, your dedication and the way you keep going even when things aren't easy.</p>
+
+          <p>Please be a little kinder to yourself. Take breaks without feeling guilty. Drink some water. Eat properly. Sleep when you need to.</p>
+
+          <p>You don't need to earn my love by achieving something. I'm already proud of you, my hardworking honey bee.</p>
+
+          <p>And whenever the world feels a little too loud, come back here and remember: your Ekash is cheering for you. Always.</p>
+
+          <p>Love youuu, merii jaan. Kissi. ❤️</p>
+        </div>
+
+        <button onclick="showScreen('final')">ONE LAST THING 🌙</button>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="screen">
+      <div class="panel">
+        <div class="moon">🌙</div>
+        <p class="eyebrow">UNTIL WE MEET AGAIN</p>
+        <h1>You've got this, my bache.</h1>
+        <p class="subtitle">
+          Now take a deep breath, stretch a little, and go at your own pace.
+          I'm proud of you. Not just for what you achieve, but for who you are.
+        </p>
+        <div class="pumping-heart">❤️</div>
+        <p class="date">ALWAYS HERE. ALWAYS YOURS.</p>
+        <button onclick="showScreen('welcome')">COME BACK ANYTIME</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="rainAudio" loop preload="none">
+    <source src="rain.mp3" type="audio/mpeg">
+  </audio>
 
   <script src="script.js"></script>
 </body>
